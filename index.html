@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Bennett Suites</title>
+    <style>
+        * { margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #fff; color: #000; }
+
+        nav {
+            background-color: #003366;
+            padding: 12px;
+            text-align: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 15px;
+        }
+        nav a:hover { text-decoration: underline; }
+
+        #header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px solid #003366;
+        }
+        #header img { width: 100px; height: auto; }
+        #header h1 { color: #003366; margin-top: 8px; font-size: 26px; }
+        #header p { margin-top: 4px; color: #333; }
+
+        .section {
+            padding: 20px 40px;
+            border-bottom: 1px solid #ddd;
+        }
+        .section h2 { color: #003366; margin-bottom: 12px; }
+
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select {
+            padding: 6px;
+            margin-top: 4px;
+            width: 250px;
+            font-size: 14px;
+            border: 1px solid #999;
+        }
+        button {
+            margin-top: 14px;
+            padding: 8px 20px;
+            background-color: #003366;
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #005599; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+        th { background-color: #003366; color: #fff; }
+
+        #bill-result {
+            margin-top: 14px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #999;
+            display: none;
+        }
+
+        #about {
+            text-align: center;
+            padding: 25px;
+            background-color: #f5f5f5;
+        }
+        #about p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#booking">Book Room</a>
+    <a href="#view-bookings">View Bookings</a>
+    <a href="#billing">Billing</a>
+    <a href="#about">About</a>
+</nav>
+
+<!-- HOME -->
+<div id="home">
+    <div id="header">
+        <img src="hotel-logo.webp" alt="Bennett University Logo">
+        <h1>The Bennett Suites</h1>
+        <p>Welcome to The Bennett Suites - Comfort You Deserve</p>
+        <p>Plot Nos 8-11, TechZone 2, Greater Noida, Uttar Pradesh 201310</p>
+        <p style="margin-top:8px; color:#003366;">Use the menu above to book rooms, view bookings, and generate bills.</p>
+    </div>
+</div>
+
+<!-- BOOKING FORM -->
+<div id="booking" class="section">
+    <h2>Room Booking Form</h2>
+    <label>Guest Name:</label>
+    <input type="text" id="guest-name" placeholder="Enter guest name">
+
+    <label>Room Type:</label>
+    <select id="room-type">
+        <option value="">-- Select --</option>
+        <option value="Single">Single (Rs.1000/night)</option>
+        <option value="Double">Double (Rs.2000/night)</option>
+        <option value="Suite">Suite (Rs.5000/night)</option>
+    </select>
+
+    <label>Check-in Date:</label>
+    <input type="date" id="checkin">
+
+    <label>Check-out Date:</label>
+    <input type="date" id="checkout">
+
+    <label>Phone Number:</label>
+    <input type="text" id="phone" placeholder="10-digit phone number">
+
+    <br>
+    <button onclick="bookRoom()">Book Now</button>
+</div>
+
+<!-- VIEW BOOKINGS -->
+<div id="view-bookings" class="section">
+    <h2>All Bookings</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Guest Name</th>
+                <th>Room Type</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody id="bookings-body">
+        </tbody>
+    </table>
+    <p id="no-msg" style="margin-top:10px; color:#666;">No bookings yet.</p>
+</div>
+
+<!-- BILLING -->
+<div id="billing" class="section">
+    <h2>Billing Section</h2>
+    <p>Rates: Single - Rs.1000/night | Double - Rs.2000/night | Suite - Rs.5000/night</p>
+
+    <label>Room Type:</label>
+    <select id="bill-room-type">
+        <option value="Single">Single</option>
+        <option value="Double">Double</option>
+        <option value="Suite">Suite</option>
+    </select>
+
+    <label>Number of Days:</label>
+    <input type="number" id="days" placeholder="Enter days" min="1">
+
+    <br>
+    <button onclick="calculateBill()">Calculate Bill</button>
+
+    <div id="bill-result">
+        <p id="bill-details"></p>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+    <h2 style="color:#003366; margin-bottom:10px;">About This Project</h2>
+    <p><strong>Created by:</strong></p>
+    <p>Hardik Bhoyar</p>
+    <p>Aman Jha</p>
+    <p>Sarthak Bhoyar</p>
+    <br>
+    <p><em>Bennett University &nbsp;|&nbsp; B.Tech CSE &nbsp;|&nbsp; Java Programming Project</em></p>
+</div>
+
+<script>
+    // Array to store bookings
+    var bookings = [];
+
+    // Book a room
+    function bookRoom() {
+        var name     = document.getElementById("guest-name").value;
+        var roomType = document.getElementById("room-type").value;
+        var checkin  = document.getElementById("checkin").value;
+        var checkout = document.getElementById("checkout").value;
+        var phone    = document.getElementById("phone").value;
+
+        // Validation
+        if (name == "" || roomType == "" || checkin == "" || checkout == "" || phone == "") {
+            alert("Please fill all fields.");
+            return;
+        }
+        if (phone.length != 10 || isNaN(phone)) {
+            alert("Enter a valid 10-digit phone number.");
+            return;
+        }
+        if (checkout <= checkin) {
+            alert("Check-out date must be after check-in date.");
+            return;
+        }
+
+        // Save booking
+        bookings.push({ name, roomType, checkin, checkout, phone });
+        showBookings();
+
+        // Clear form
+        document.getElementById("guest-name").value = "";
+        document.getElementById("room-type").value  = "";
+        document.getElementById("checkin").value    = "";
+        document.getElementById("checkout").value   = "";
+        document.getElementById("phone").value      = "";
+
+        alert("Room booked successfully!");
+    }
+
+    // Show all bookings in table
+    function showBookings() {
+        var tbody = document.getElementById("bookings-body");
+        var msg   = document.getElementById("no-msg");
+        tbody.innerHTML = "";
+
+        if (bookings.length == 0) {
+            msg.style.display = "block";
+            return;
+        }
+        msg.style.display = "none";
+
+        for (var i = 0; i < bookings.length; i++) {
+            var b = bookings[i];
+            tbody.innerHTML +=
+                "<tr>" +
+                "<td>" + (i+1) + "</td>" +
+                "<td>" + b.name + "</td>" +
+                "<td>" + b.roomType + "</td>" +
+                "<td>" + b.checkin + "</td>" +
+                "<td>" + b.checkout + "</td>" +
+                "<td>" + b.phone + "</td>" +
+                "</tr>";
+        }
+    }
+
+    // Calculate bill
+    function calculateBill() {
+        var roomType = document.getElementById("bill-room-type").value;
+        var days     = document.getElementById("days").value;
+
+        if (days == "" || days <= 0) {
+            alert("Please enter valid number of days.");
+            return;
+        }
+
+        var rate = 0;
+        if (roomType == "Single")      rate = 1000;
+        else if (roomType == "Double") rate = 2000;
+        else if (roomType == "Suite")  rate = 5000;
+
+        var total = rate * days;
+
+        document.getElementById("bill-details").innerHTML =
+            "<strong>Room Type:</strong> " + roomType + "<br>" +
+            "<strong>Rate per Night:</strong> Rs." + rate + "<br>" +
+            "<strong>Days Stayed:</strong> " + days + "<br>" +
+            "<strong>Total Bill: Rs." + total + "</strong>";
+
+        document.getElementById("bill-result").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
